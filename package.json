@@ -1,38 +1,25 @@
 {
   "name": "bootstrap-for-genesis",
-  "version": "2.0.2",
-  "description": "An awesome Genesis Framework child theme using Bootstrap 4",
-  "main": "gulpfile.js",
+  "version": "3.0.0",
+  "description": "An awesome Genesis Framework child theme using Bootstrap 5",
+  "main": "esbuild.config.js",
   "repository": "git@github.com:webdevsuperfast/bootstrap-for-genesis.git",
   "author": "Rotsen Mark Acob <acob.rotsen@hotmail.com>",
   "license": "GPL-2.0",
   "private": true,
+  "scripts": {
+    "build": "node esbuild.config.js",
+    "watch": "node esbuild.config.js --watch",
+    "serve": "node esbuild.config.js --serve"
+  },
   "devDependencies": {
-    "autoprefixer": "^10.2.4",
-    "browser-sync": "^2.26.14",
-    "cssnano": "^4.1.10",
-    "gulp": "^4.0.2",
-    "gulp-autoprefixer": "^7.0.1",
-    "gulp-changed": "^4.0.2",
-    "gulp-concat": "^2.6.1",
-    "gulp-flatmap": "^1.0.2",
-    "gulp-jshint": "^2.1.0",
-    "gulp-notify": "^3.2.0",
-    "gulp-postcss": "^9.0.0",
-    "gulp-rename": "^2.0.0",
-    "gulp-sass": "^4.1.0",
-    "gulp-uglify": "^3.0.2",
-    "gulp-wp-pot": "^2.5.0",
-    "jshint": "^2.12.0",
-    "postcss-discard-comments": "^4.0.2"
+    "esbuild": "^0.19.0",
+    "esbuild-sass-plugin": "^2.16.0",
+    "browser-sync": "^3.0.0"
   },
   "dependencies": {
-    "bootstrap": "4.6.0",
-    "bootstrap-icons": "^1.2.1",
-    "fibers": "^5.0.0",
-    "jquery": "^3.5.1",
-    "popper.js": "^1.16.1",
-    "postcss": "^8.2.13",
-    "sass": "^1.32.8"
+    "bootstrap": "^5.3.3",
+    "bootstrap-icons": "^1.11.0",
+    "@popperjs/core": "^2.11.8"
   }
 }
