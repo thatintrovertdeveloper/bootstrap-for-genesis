@@ -1,53 +1,53 @@
 /* ## Gallery
 ----------------------------------------------------------------------------- */
 .gallery {
-    @include make-row;
+    display: flex; flex-wrap: wrap;
 }
 
 .gallery-item {
-    @include make-col-ready;
+    position: relative; width: 100%; padding-right: 15px; padding-left: 15px;
     text-align: center;
     .gallery-columns-2 & {
-        @include media-breakpoint-up(sm) {
-            @include make-col(6,12);
+         @media (min-width: map-get($grid-breakpoints, sm)) {
+            flex: 0 0 calc(6 / 12 * 100%); max-width: calc(6 / 12 * 100%);
         }
     }
     .gallery-columns-3 & {
-        @include media-breakpoint-up(sm) {
-            @include make-col(4);
+         @media (min-width: map-get($grid-breakpoints, sm)) {
+            flex: 0 0 calc(4 / 12 * 100%); max-width: calc(4 / 12 * 100%);
         }
     }
     .gallery-columns-4 & {
-        @include media-breakpoint-up(sm) {
-            @include make-col(3);
+         @media (min-width: map-get($grid-breakpoints, sm)) {
+            flex: 0 0 calc(3 / 12 * 100%); max-width: calc(3 / 12 * 100%);
         }
     }
     .gallery-columns-5 & {
-        @include media-breakpoint-up(sm) {
-            @include make-col(1,5);
+         @media (min-width: map-get($grid-breakpoints, sm)) {
+            flex: 0 0 calc(1 / 5 * 100%); max-width: calc(1 / 5 * 100%);
         }
     }
     .gallery-columns-6 & {
-        @include media-breakpoint-up(sm) {
-            @include make-col(1,6);
+         @media (min-width: map-get($grid-breakpoints, sm)) {
+            flex: 0 0 calc(1 / 6 * 100%); max-width: calc(1 / 6 * 100%);
         }
     }
 
     .gallery-columns-7 & {
-        @include media-breakpoint-up(sm) {
-            @include make-col(1,7);
+         @media (min-width: map-get($grid-breakpoints, sm)) {
+            flex: 0 0 calc(1 / 7 * 100%); max-width: calc(1 / 7 * 100%);
         }
     }
 
     .gallery-columns-8 & {
-        @include media-breakpoint-up(sm) {
-            @include make-col(1,8);
+         @media (min-width: map-get($grid-breakpoints, sm)) {
+            flex: 0 0 calc(1 / 8 * 100%); max-width: calc(1 / 8 * 100%);
         }
     }
 
     .gallery-columns-9 & {
-        @include media-breakpoint-up(sm) {
-            @include make-col(1,9);
+         @media (min-width: map-get($grid-breakpoints, sm)) {
+            flex: 0 0 calc(1 / 9 * 100%); max-width: calc(1 / 9 * 100%);
         }
     }
 
@@ -56,12 +56,12 @@
     }
 
     img {
-        @include img-fluid;
+        max-width: 100%; height: auto;
         padding: $thumbnail-padding;
         background-color: $thumbnail-bg;
         border: $thumbnail-border-width solid $thumbnail-border-color;
-        @include border-radius($thumbnail-border-radius);
-        @include transition($transition-base);
-        @include box-shadow($thumbnail-box-shadow);
+        border-radius: $thumbnail-border-radius;
+        transition: $transition-base;
+        box-shadow: $thumbnail-box-shadow;
     }
 }

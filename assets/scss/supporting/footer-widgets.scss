@@ -4,7 +4,7 @@
     border-bottom: 1px solid $hr-border-color;
     padding: $spacer*4 0;
     ul, ol {
-        @include list-unstyled;
+        list-style: none;
         li {
             margin-bottom: $spacer;
         }

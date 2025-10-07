@@ -12,11 +12,12 @@
         display: block;
         padding: $pagination-padding-y $pagination-padding-x;
         margin-left: -$pagination-border-width;
-        line-height: $pagination-line-height;
+        line-height: $line-height-base;
         color: $pagination-color;
         background-color: $pagination-bg;
         border: $pagination-border-width solid $pagination-border-color;
-        @include hover-focus {
+        &:hover,
+            &:focus {
             color: $pagination-hover-color;
             text-decoration: none;
             background-color: $pagination-hover-bg;
@@ -25,19 +26,21 @@
     }
     ul {
         display: flex;
-        @include list-unstyled;
-        @include border-radius;
+        list-style: none;
+        border-radius: $border-radius;
         margin-bottom: 0;
         li {
             &:first-child {
                 a {
                     margin-left: 0;
-                    @include border-left-radius($border-radius);
+                    border-top-left-radius: $border-radius;
+                    border-bottom-left-radius: $border-radius;
                 }
             }
             &:last-child {
                 a {
-                    @include border-right-radius($border-radius);
+                    border-top-right-radius: $border-radius;
+                    border-bottom-right-radius: $border-radius;
                 }
             }
             &.active {
@@ -53,7 +56,7 @@
                 display: block;
                 padding: $pagination-padding-y $pagination-padding-x;
                 margin-left: -$pagination-border-width;
-                line-height: $pagination-line-height;
+                line-height: $line-height-base;
                 color: $pagination-color;
                 background-color: $pagination-bg;
                 border: $pagination-border-width solid $pagination-border-color;
@@ -63,9 +66,9 @@
 }
 
 .post-pagination {
-    @include clearfix;
-    @include list-unstyled;
-    @include border-radius;
+    &::after { content: ""; display: table; clear: both; }
+    list-style: none;
+    border-radius: $border-radius;
     display: flex;
     margin-bottom: $spacer*2;
     a {
@@ -73,11 +76,12 @@
         display: block;
         padding: $pagination-padding-y $pagination-padding-x;
         margin-left: -$pagination-border-width;
-        line-height: $pagination-line-height;
+        line-height: $line-height-base;
         color: $pagination-color;
         background-color: $pagination-bg;
         border: $pagination-border-width solid $pagination-border-color;
-        @include hover-focus {
+        &:hover,
+            &:focus {
             color: $pagination-hover-color;
             text-decoration: none;
             background-color: $pagination-hover-bg;
@@ -88,12 +92,14 @@
         &:first-child {
             a {
                 margin-left: 0;
-                @include border-left-radius($border-radius);
+                border-top-left-radius: $border-radius;
+                    border-bottom-left-radius: $border-radius;
             }
         }
         &:last-child {
             a {
-                @include border-right-radius($border-radius);
+                border-top-right-radius: $border-radius;
+                    border-bottom-right-radius: $border-radius;
             }
         }
         &.active {

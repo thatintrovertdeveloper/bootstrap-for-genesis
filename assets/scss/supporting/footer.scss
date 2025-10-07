@@ -6,7 +6,7 @@
         margin-bottom: 0;
     }
     ul {
-        @include list-unstyled;
+        list-style: none;
     }
     a {
         color: inherit;

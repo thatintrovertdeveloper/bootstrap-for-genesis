@@ -11,7 +11,7 @@
 			background-color: $card-bg;
 			background-clip: border-box;
 			border: $card-border-width solid $card-border-color;
-			@include border-radius($card-border-radius);
+			border-radius: $card-border-radius;
 		}
 		.comment-content {
 			flex: 1 1 auto;
@@ -74,12 +74,12 @@
 }
 
 .ping-list {
-	@include list-unstyled;
+	list-style: none;
 	.comment-body {
 		background-color: $card-bg;
 		background-clip: border-box;
 		border: $card-border-width solid $card-border-color;
-		@include border-radius($card-border-radius);
+		border-radius: $card-border-radius;
 	}
 	.comment-meta {
 		padding: $card-spacer-y $card-spacer-x;

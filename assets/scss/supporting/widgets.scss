@@ -88,7 +88,7 @@
 	.tagcloud {
 		font-size: 0;
 		a {
-			@include button-variant($blue, $blue, $blue);
+			// @include button-variant($blue, $blue, $blue);
 			font-size: 12px !important;
 			margin-right: 4px;
 			margin-bottom: 4px;

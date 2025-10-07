@@ -10,7 +10,7 @@
         background-color: $card-bg;
         background-clip: border-box;
         border: $card-border-width solid $card-border-color;
-        @include border-radius($card-border-radius);
+        border-radius: $card-border-radius;
         margin-bottom: $spacer*2;
         &.widget_search {
             border: none;
@@ -32,7 +32,7 @@
             padding: 0;
         }
         ul {
-            @include list-unstyled;
+            list-style: none;
             display: flex;
             flex-direction: column;
             padding-left: 0;
@@ -47,16 +47,17 @@
                 border-left: none;
                 border-right: none;
                 &:first-child {
-                    // @include border-top-radius($list-group-border-radius);
+                    // border-top-left-radius: $list-group-border-radius; border-top-right-radius: $list-group-border-radius;
                     border-top: none;
                 }
               
                 &:last-child {
                     margin-bottom: 0;
-                    @include border-bottom-radius($list-group-border-radius);
+                    border-bottom-left-radius: $list-group-border-radius; border-bottom-right-radius: $list-group-border-radius;
                     border-bottom: none;
                 }
-                @include hover-focus {
+                &:hover,
+            &:focus {
                     text-decoration: none;
                     a {
                         text-decoration: none;

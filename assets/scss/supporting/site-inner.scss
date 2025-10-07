@@ -4,7 +4,7 @@
     padding: $spacer*4 0;
     .content {
         margin-bottom: $spacer;
-        @include media-breakpoint-up(sm) {
+         @media (min-width: map-get($grid-breakpoints, sm)) {
             margin-bottom: 0;
         }
     }
