@@ -11,6 +11,9 @@
  *
 */
 
+// Include the custom Bootstrap 5 navwalker
+require_once get_stylesheet_directory() . '/lib/modules/wp-bootstrap-navwalker/class-wp-bootstrap-navwalker.php';
+
 // remove primary & secondary nav from default position
 remove_action( 'genesis_after_header', 'genesis_do_nav' );
 add_action( 'genesis_header', 'genesis_do_nav' );
@@ -27,9 +30,9 @@ add_filter( 'wp_nav_menu_args', function( $args ) {
     $navextra = get_theme_mod( 'navextra', false );
 
     if ( $navextra !== '' ) {
-        $menu_classes[] = 'mr-auto';
+        $menu_classes[] = 'ms-auto';
     } else {
-        $menu_classes[] = 'ml-auto';
+        $menu_classes[] = 'me-auto';
     }
     
     if ( 'primary' === $args['theme_location'] ) {
@@ -64,7 +67,7 @@ function bfg_nav_menu_markup_filter( $html, $args ) {
         $output .= apply_filters( 'bfg_navbar_brand', bfg_navbar_brand_markup() );
     }
 
-    $output .= '<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#'.$data_target.'" aria-controls="'.$data_target.'" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>';
+    $output .= '<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#'.$data_target.'" aria-controls="'.$data_target.'" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>';
     $output .= $html;
     
     $navextra = get_theme_mod( 'navextra', false );
@@ -96,20 +99,20 @@ function bfg_navbar_content_markup() {
     switch( $choices ) {
         case 'search':
         default:
-            $output .= '<form class="form-inline float-lg-right" method="get" action="'.$url.'" role="search">';
-            $output .= '<input class="form-control mr-sm-2" type="text" placeholder="Search" name="s">';
+            $output .= '<form class="d-flex" method="get" action="'.$url.'" role="search">';
+            $output .= '<input class="form-control me-2" type="text" placeholder="Search" name="s">';
             $output .= '<button class="btn btn-outline-success" type="submit">Search</button>';
             $output .= '</form>';
             break;
         case 'date': 
-            $output .= '<p class="navbar-text navbar-right mb-0">';
+            $output .= '<p class="navbar-text ms-auto mb-0">';
             $output .= date_i18n( get_option( 'date_format' ) );
             $output .= '</p>';
             break;
         case 'widget':
             ob_start();
             genesis_widget_area( 'header-right', array(
-                'before' => '<div class="header-right navbar-text navbar-right mb-0">',
+                'before' => '<div class="header-right navbar-text ms-auto mb-0">',
                 'after' => '</div>'
             ) );
             $output .= ob_get_clean();
