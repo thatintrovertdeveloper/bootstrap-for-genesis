@@ -12,7 +12,7 @@
 */
 
 // Include the custom Bootstrap 5 navwalker
-require_once get_stylesheet_directory() . '/lib/modules/wp-bootstrap-navwalker/class-wp-bootstrap-navwalker.php';
+require_once get_stylesheet_directory() . '/lib/wp-bootstrap-navwalker/class-wp-bootstrap-navwalker.php';
 
 // remove primary & secondary nav from default position
 remove_action( 'genesis_after_header', 'genesis_do_nav' );
