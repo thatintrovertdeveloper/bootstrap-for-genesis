@@ -90,6 +90,14 @@ function bfg_childtheme_setup() {
 	// Add Accessibility support
 	add_theme_support( 'genesis-accessibility', array( '404-page', 'drop-down-menu', 'headings', 'rems', 'search-form', 'skip-links' ) );
 
+	// AMP Support
+	add_theme_support( 'amp' );
+
+	// Gutenberg Support
+	add_theme_support( 'wp-block-styles' );
+	add_theme_support( 'editor-styles' );
+	add_editor_style( 'assets/css/editor-style.css' );
+
 	// Include php files from lib folder
 	// @link https://gist.github.com/theandystratton/5924570
 	foreach ( glob( dirname( __FILE__ ) . '/lib/*.php' ) as $file ) {
@@ -98,6 +106,39 @@ function bfg_childtheme_setup() {
 	
 	// Load Child theme text domain
 	load_child_theme_textdomain( 'bootstrap-for-genesis', get_stylesheet_directory() . '/languages' );
+}
+
+// Genesis Theme Setup API
+add_action( 'genesis_theme_setup', 'bfg_theme_setup' );
+function bfg_theme_setup() {
+	// Register theme settings
+	genesis_register_theme_setting( array(
+		'id' => 'bfg_container_type',
+		'label' => 'Container Type',
+		'type' => 'select',
+		'options' => array(
+			'container' => 'Fixed Width',
+			'container-fluid' => 'Full Width'
+		),
+		'default' => 'container'
+	) );
+
+	genesis_register_theme_setting( array(
+		'id' => 'bfg_bootstrap_version',
+		'label' => 'Bootstrap Version',
+		'description' => 'Version of Bootstrap being used',
+		'type' => 'text',
+		'default' => '5.3.3'
+	) );
+}
+
+// Genesis Configuration API
+add_action( 'genesis_config', 'bfg_config' );
+function bfg_config() {
+	// Set default layout
+	genesis_set_default_layout( 'content-sidebar' );
+
+	// Set other defaults if needed
 }
 
 add_action( 'after_setup_theme', function() {

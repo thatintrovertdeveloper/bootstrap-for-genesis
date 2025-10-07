@@ -85,17 +85,9 @@ function bfg_merge_genesis_attr_classes() {
     );
 
     // Container Layout
-    $container = get_theme_mod( 'container' );
+    $container = genesis_get_theme_setting( 'bfg_container_type', 'container' );
 
-    switch ( $container ) {
-        case 'fluid':
-            $classes['structural-wrap'] = 'container-fluid';
-            break;
-        case 'boxed':
-        default:
-            $classes['structural-wrap'] = 'container';
-            break;
-    }
+    $classes['structural-wrap'] = $container;
 
     $navclasses = array();
 
